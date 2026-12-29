@@ -152,6 +152,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/port_analyzer.obj: src/port_analyzer.cpp.obj
+.PHONY : src/port_analyzer.obj
+
+# target to build an object file
+src/port_analyzer.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/port_analyzer.cpp.obj
+.PHONY : src/port_analyzer.cpp.obj
+
+src/port_analyzer.i: src/port_analyzer.cpp.i
+.PHONY : src/port_analyzer.i
+
+# target to preprocess a source file
+src/port_analyzer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/port_analyzer.cpp.i
+.PHONY : src/port_analyzer.cpp.i
+
+src/port_analyzer.s: src/port_analyzer.cpp.s
+.PHONY : src/port_analyzer.s
+
+# target to generate assembly for a file
+src/port_analyzer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/port_analyzer.cpp.s
+.PHONY : src/port_analyzer.cpp.s
+
 src/process_monitor.obj: src/process_monitor.cpp.obj
 .PHONY : src/process_monitor.obj
 
@@ -212,6 +236,9 @@ help:
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s
+	@echo ... src/port_analyzer.obj
+	@echo ... src/port_analyzer.i
+	@echo ... src/port_analyzer.s
 	@echo ... src/process_monitor.obj
 	@echo ... src/process_monitor.i
 	@echo ... src/process_monitor.s

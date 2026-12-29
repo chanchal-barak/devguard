@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
   "CMakeFiles/devguard.dir/src/main.cpp.obj"
   "CMakeFiles/devguard.dir/src/main.cpp.obj.d"
+  "CMakeFiles/devguard.dir/src/port_analyzer.cpp.obj"
+  "CMakeFiles/devguard.dir/src/port_analyzer.cpp.obj.d"
   "CMakeFiles/devguard.dir/src/process_monitor.cpp.obj"
   "CMakeFiles/devguard.dir/src/process_monitor.cpp.obj.d"
   "CMakeFiles/devguard.dir/src/resource_monitor.cpp.obj"

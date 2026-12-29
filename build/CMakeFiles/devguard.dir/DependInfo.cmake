@@ -9,6 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "D:/coding/devguard/engine/src/main.cpp" "CMakeFiles/devguard.dir/src/main.cpp.obj" "gcc" "CMakeFiles/devguard.dir/src/main.cpp.obj.d"
+  "D:/coding/devguard/engine/src/port_analyzer.cpp" "CMakeFiles/devguard.dir/src/port_analyzer.cpp.obj" "gcc" "CMakeFiles/devguard.dir/src/port_analyzer.cpp.obj.d"
   "D:/coding/devguard/engine/src/process_monitor.cpp" "CMakeFiles/devguard.dir/src/process_monitor.cpp.obj" "gcc" "CMakeFiles/devguard.dir/src/process_monitor.cpp.obj.d"
   "D:/coding/devguard/engine/src/resource_monitor.cpp" "CMakeFiles/devguard.dir/src/resource_monitor.cpp.obj" "gcc" "CMakeFiles/devguard.dir/src/resource_monitor.cpp.obj.d"
   )
