@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(DevGuard VERSION 0.4.0 LANGUAGES CXX)
+project(DevGuard VERSION 0.5.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -13,6 +13,7 @@ add_executable(devguard
     src/resource_monitor.cpp
     src/port_analyzer.cpp
     src/telemetry_engine.cpp
+    src/dependency_graph.cpp
 )
 
 target_include_directories(devguard PRIVATE include)

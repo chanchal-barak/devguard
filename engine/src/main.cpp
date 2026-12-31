@@ -2,7 +2,9 @@
 #include "process_monitor.h"
 #include "port_analyzer.h"
 #include "telemetry_engine.h"
+#include "dependency_graph.h"
 
+#include <unordered_set>
 #include <atomic>
 #include <chrono>
 #include <thread>
@@ -260,8 +262,224 @@ void runTelemetryMonitor() {
         << L"\nDevGuard telemetry engine stopped safely.\n";
 }
 
+DependencyGraph createDemoGraph() {
+    DependencyGraph graph;
+
+    graph.addService({
+        "frontend", 5173, "node.exe"
+    });
+
+    graph.addService({
+        "backend", 8000, "python.exe"
+    });
+
+    graph.addService({
+        "mongodb", 27017, "mongod.exe"
+    });
+
+    graph.addService({
+        "redis", 6379, "redis-server.exe"
+    });
+
+    graph.addService({
+        "worker", 0, "python.exe"
+    });
+
+    graph.addDependency("frontend", "backend");
+    graph.addDependency("backend", "mongodb");
+    graph.addDependency("backend", "redis");
+    graph.addDependency("worker", "redis");
+    
+
+    return graph;
+}
+
+void printFailureImpact(
+    const DependencyGraph& graph,
+    const std::string& failedService
+) {
+    auto affected =
+        graph.getAffectedServices(failedService);
+
+    auto services = graph.getServices();
+
+    double impact =
+        100.0 * (affected.size() + 1) /
+        services.size();
+
+    std::cout
+        << "\n========================================\n"
+        << "       DEVGUARD FAILURE IMPACT\n"
+        << "========================================\n\n";
+
+    std::cout << "Simulated failure: "
+              << failedService << "\n";
+
+    std::cout << "Potentially affected services: "
+              << affected.size() << "\n\n";
+
+    for (const auto& service : affected) {
+        std::cout << "[AT RISK] "
+                  << service << "\n";
+    }
+
+    std::unordered_set<std::string> impacted(
+        affected.begin(),
+        affected.end()
+    );
+
+    impacted.insert(failedService);
+
+    std::cout << "\nUnaffected by graph traversal:\n";
+
+    for (const auto& service : services) {
+        if (impacted.count(service.name) == 0) {
+            std::cout << "[UNAFFECTED] "
+                      << service.name << "\n";
+        }
+    }
+
+    std::cout << "\nPotential impact scope: "
+              << std::fixed
+              << std::setprecision(2)
+              << impact << "%\n";
+}
+
+void printServiceStatus(
+    const DependencyGraph& graph
+) {
+    PortAnalyzer analyzer;
+
+    auto ports = analyzer.getListeningPorts();
+
+    std::cout
+        << "\n========================================\n"
+        << "       DEVGUARD SERVICE STATUS\n"
+        << "========================================\n\n";
+
+    for (const auto& service : graph.getServices()) {
+        std::cout << service.name << " | ";
+
+        if (service.port == 0) {
+            std::cout
+                << "No configured TCP port\n";
+            continue;
+        }
+
+        bool found = false;
+        bool matched = false;
+
+        std::wstring expectedName(
+            service.processName.begin(),
+            service.processName.end()
+        );
+
+        for (const auto& port : ports) {
+            if (port.localPort != service.port) {
+                continue;
+            }
+
+            found = true;
+
+            if (port.processName == expectedName) {
+                matched = true;
+            }
+        }
+
+        std::cout << "Port "
+                  << service.port << " | ";
+
+        if (matched) {
+            std::cout << "EXPECTED LISTENER FOUND";
+        } else if (found) {
+            std::cout << "UNEXPECTED PORT OWNER";
+        } else {
+            std::cout << "NO TCP LISTENER";
+        }
+
+        std::cout << "\n";
+    }
+}
+
 int main(int argc, char* argv[]) {
     try {
+        if (argc > 1) {
+            std::string command = argv[1];
+
+            if (command == "--graph" ||
+                command == "--impact" ||
+                command == "--dependencies" ||
+                command == "--startup-order" ||
+                command == "--check-cycles" ||
+                command == "--service-status") {
+
+                bool requiresService =
+                    command == "--impact" ||
+                    command == "--dependencies";
+
+                if (argc != (requiresService ? 3 : 2)) {
+                    std::cerr
+                        << "Invalid command arguments\n";
+                    return 1;
+                }
+
+                auto graph = createDemoGraph();
+
+                if (command == "--graph") {
+                    graph.printGraph();
+                }
+
+                else if (command == "--impact") {
+                    printFailureImpact(graph, argv[2]);
+                }
+
+                else if (command == "--dependencies") {
+                    auto dependencies =
+                        graph.getDependencies(argv[2]);
+
+                    std::cout << "Dependencies of "
+                            << argv[2] << ":\n";
+
+                    if (dependencies.empty()) {
+                        std::cout << "No dependencies\n";
+                    }
+
+                    for (const auto& service : dependencies) {
+                        std::cout << service << "\n";
+                    }
+                }
+
+                else if (command == "--startup-order") {
+                    auto order = graph.getStartupOrder();
+
+                    std::cout << "Service startup order:\n";
+
+                    for (std::size_t i = 0;
+                        i < order.size(); i++) {
+
+                        std::cout << i + 1 << ". "
+                                << order[i] << "\n";
+                    }
+                }
+
+                else if (command == "--check-cycles") {
+                    if (graph.hasCycle()) {
+                        std::cout
+                            << "Circular dependency detected\n";
+                        return 1;
+                    }
+
+                    std::cout
+                        << "No circular dependencies detected\n";
+                }
+
+                else if (command == "--service-status") {
+                    printServiceStatus(graph);
+                }
+
+                return 0;
+            }
+        }
         if (argc == 2 &&
             std::string(argv[1]) == "--monitor") {
 

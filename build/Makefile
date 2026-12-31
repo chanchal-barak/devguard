@@ -128,6 +128,30 @@ devguard/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/build
 .PHONY : devguard/fast
 
+src/dependency_graph.obj: src/dependency_graph.cpp.obj
+.PHONY : src/dependency_graph.obj
+
+# target to build an object file
+src/dependency_graph.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/dependency_graph.cpp.obj
+.PHONY : src/dependency_graph.cpp.obj
+
+src/dependency_graph.i: src/dependency_graph.cpp.i
+.PHONY : src/dependency_graph.i
+
+# target to preprocess a source file
+src/dependency_graph.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/dependency_graph.cpp.i
+.PHONY : src/dependency_graph.cpp.i
+
+src/dependency_graph.s: src/dependency_graph.cpp.s
+.PHONY : src/dependency_graph.s
+
+# target to generate assembly for a file
+src/dependency_graph.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/dependency_graph.cpp.s
+.PHONY : src/dependency_graph.cpp.s
+
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
 
@@ -257,6 +281,9 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... devguard
+	@echo ... src/dependency_graph.obj
+	@echo ... src/dependency_graph.i
+	@echo ... src/dependency_graph.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s

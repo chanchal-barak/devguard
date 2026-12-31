@@ -364,6 +364,15 @@ CMakeFiles/devguard.dir/src/main.cpp.obj: \
  C:/msys64/mingw64/include/c++/15.2.0/bits/allocated_ptr.h \
  C:/msys64/mingw64/include/c++/15.2.0/ext/aligned_buffer.h \
  C:/msys64/mingw64/include/c++/15.2.0/ext/concurrence.h \
+ D:/coding/devguard/engine/include/dependency_graph.h \
+ C:/msys64/mingw64/include/c++/15.2.0/unordered_map \
+ C:/msys64/mingw64/include/c++/15.2.0/bits/unordered_map.h \
+ C:/msys64/mingw64/include/c++/15.2.0/bits/hashtable.h \
+ C:/msys64/mingw64/include/c++/15.2.0/bits/hashtable_policy.h \
+ C:/msys64/mingw64/include/c++/15.2.0/bits/node_handle.h \
+ C:/msys64/mingw64/include/c++/15.2.0/bits/erase_if.h \
+ C:/msys64/mingw64/include/c++/15.2.0/unordered_set \
+ C:/msys64/mingw64/include/c++/15.2.0/bits/unordered_set.h \
  C:/msys64/mingw64/include/c++/15.2.0/iostream \
  C:/msys64/mingw64/include/c++/15.2.0/ostream \
  C:/msys64/mingw64/include/c++/15.2.0/bits/ostream.h \
