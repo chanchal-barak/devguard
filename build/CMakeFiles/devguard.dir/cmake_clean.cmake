@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/devguard.dir/src/config_loader.cpp.obj"
+  "CMakeFiles/devguard.dir/src/config_loader.cpp.obj.d"
   "CMakeFiles/devguard.dir/src/dependency_graph.cpp.obj"
   "CMakeFiles/devguard.dir/src/dependency_graph.cpp.obj.d"
   "CMakeFiles/devguard.dir/src/experiment_runner.cpp.obj"

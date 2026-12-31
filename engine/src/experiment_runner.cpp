@@ -112,7 +112,9 @@ bool waitForExit(
 
 ExperimentResult
 ExperimentRunner::runCrashExperiment(
-    const DependencyGraph& graph
+    const DependencyGraph& graph,
+    const std::string& target,
+    int maxRecoveryTimeMs
 ) const {
     ExperimentResult result;
 
@@ -184,12 +186,13 @@ ExperimentRunner::runCrashExperiment(
         );
 
         result.affectedServices =
-            graph.getAffectedServices("backend");
+            graph.getAffectedServices(target);
 
         recordEvent(
             result, start,
             ExperimentState::Observing,
-            "Simulated backend dependency impact calculated"
+            "Simulated dependency impact calculated for "
+                + target
         );
 
         recordEvent(
@@ -239,8 +242,10 @@ ExperimentRunner::runCrashExperiment(
             >(verifiedTime - faultTime).count();
 
         require(
-            *result.recoveryMs <= 5000,
-            "Recovery exceeded 5000 ms"
+            *result.recoveryMs <= maxRecoveryTimeMs,
+            "Recovery exceeded "
+                + std::to_string(maxRecoveryTimeMs)
+                + " ms"
         );
 
         manager.stop();
@@ -268,7 +273,9 @@ ExperimentRunner::runCrashExperiment(
 }
 
 ExperimentResult
-ExperimentRunner::runCpuStressExperiment() const {
+ExperimentRunner::runCpuStressExperiment(
+    int maxRecoveryTimeMs
+) const {
     ExperimentResult result;
 
     result.name = "Bounded CPU Stress";
@@ -391,8 +398,10 @@ ExperimentRunner::runCpuStressExperiment() const {
             elapsedMs(recoveryStart);
 
         require(
-            *result.recoveryMs <= 5000,
-            "Recovery exceeded 5000 ms"
+            *result.recoveryMs <= maxRecoveryTimeMs,
+            "Recovery exceeded "
+                + std::to_string(maxRecoveryTimeMs)
+                + " ms"
         );
 
         manager.stop();

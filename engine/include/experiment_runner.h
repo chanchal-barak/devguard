@@ -48,10 +48,14 @@ struct ExperimentResult {
 class ExperimentRunner {
 public:
     ExperimentResult runCrashExperiment(
-        const DependencyGraph& graph
+        const DependencyGraph& graph,
+        const std::string& target = "backend",
+        int maxRecoveryTimeMs = 5000
     ) const;
 
-    ExperimentResult runCpuStressExperiment() const;
+    ExperimentResult runCpuStressExperiment(
+        int maxRecoveryTimeMs = 5000
+    ) const;
 
     static void printReport(
         const ExperimentResult& result

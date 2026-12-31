@@ -165,6 +165,30 @@ D_/coding/devguard/tests/test_service.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard_test_service.dir\build.make CMakeFiles/devguard_test_service.dir/D_/coding/devguard/tests/test_service.cpp.s
 .PHONY : D_/coding/devguard/tests/test_service.cpp.s
 
+src/config_loader.obj: src/config_loader.cpp.obj
+.PHONY : src/config_loader.obj
+
+# target to build an object file
+src/config_loader.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/config_loader.cpp.obj
+.PHONY : src/config_loader.cpp.obj
+
+src/config_loader.i: src/config_loader.cpp.i
+.PHONY : src/config_loader.i
+
+# target to preprocess a source file
+src/config_loader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/config_loader.cpp.i
+.PHONY : src/config_loader.cpp.i
+
+src/config_loader.s: src/config_loader.cpp.s
+.PHONY : src/config_loader.s
+
+# target to generate assembly for a file
+src/config_loader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/config_loader.cpp.s
+.PHONY : src/config_loader.cpp.s
+
 src/dependency_graph.obj: src/dependency_graph.cpp.obj
 .PHONY : src/dependency_graph.obj
 
@@ -394,6 +418,9 @@ help:
 	@echo ... D_/coding/devguard/tests/test_service.obj
 	@echo ... D_/coding/devguard/tests/test_service.i
 	@echo ... D_/coding/devguard/tests/test_service.s
+	@echo ... src/config_loader.obj
+	@echo ... src/config_loader.i
+	@echo ... src/config_loader.s
 	@echo ... src/dependency_graph.obj
 	@echo ... src/dependency_graph.i
 	@echo ... src/dependency_graph.s

@@ -5,7 +5,12 @@
 #include "dependency_graph.h"
 #include "process_manager.h"
 #include "experiment_runner.h"
+#include "config_loader.h"
+#include <nlohmann/json.hpp>
 
+#include <optional>
+#include <vector>
+#include <cstdint>
 #include <unordered_set>
 #include <atomic>
 #include <chrono>
@@ -519,8 +524,236 @@ void runLifecycleDemo() {
         << "[DEVGUARD] Lifecycle demo completed\n";
 }
 
+DependencyGraph createConfiguredGraph(
+    const DevGuardConfig& config
+) {
+    DependencyGraph graph;
+
+    for (const auto& service : config.services) {
+        int port = service.port.value_or(0);
+
+        if (port < 0 || port > 65535) {
+            throw std::runtime_error(
+                "Invalid port for service: " + service.name
+            );
+        }
+
+        graph.addService({
+            service.name,
+            static_cast<uint16_t>(port),
+            ""
+        });
+    }
+
+    for (const auto& service : config.services) {
+        for (const auto& dependency : service.dependsOn) {
+            graph.addDependency(
+                service.name,
+                dependency
+            );
+        }
+    }
+
+    return graph;
+}
+
 int main(int argc, char* argv[]) {
     try {
+        if (argc > 1 &&
+            std::string(argv[1]) == "--run") {
+
+            if (argc != 4) {
+                std::cerr
+                    << "Usage: devguard --run "
+                    << "<config> <experiment-name>\n";
+
+                return 1;
+            }
+
+            auto config =
+                ConfigLoader::load(argv[2]);
+
+            auto scenario =
+                ConfigLoader::findScenario(
+                    config,
+                    argv[3]
+                );
+
+            auto graph =
+                createConfiguredGraph(config);
+
+            ExperimentRunner runner;
+            ExperimentResult result;
+
+            std::cout
+                << "\nProject: "
+                << config.project << "\n"
+                << "Scenario: "
+                << scenario.name << "\n"
+                << "Logical target: "
+                << scenario.target << "\n"
+                << "Recovery limit: "
+                << scenario.maxRecoveryTimeMs
+                << " ms\n"
+                << "Execution mode: "
+                << "Dedicated test process only\n"
+                << std::flush;
+
+            if (scenario.type == "crash") {
+                result = runner.runCrashExperiment(
+                    graph,
+                    scenario.target,
+                    scenario.maxRecoveryTimeMs
+                );
+            }
+            else if (scenario.type == "cpu-stress") {
+                result = runner.runCpuStressExperiment(
+                    scenario.maxRecoveryTimeMs
+                );
+            }
+            else {
+                throw std::runtime_error(
+                    "Unsupported experiment type"
+                );
+            }
+
+            ExperimentRunner::printReport(result);
+
+            return result.passed ? 0 : 1;
+        }
+        if (argc > 1 &&
+            std::string(argv[1]) ==
+                "--validate-config") {
+
+            if (argc != 3) {
+                std::cerr
+                    << "Usage: devguard "
+                    << "--validate-config <file>\n";
+
+                return 1;
+            }
+
+            auto config =
+                ConfigLoader::load(argv[2]);
+
+            ConfigLoader::printSummary(config);
+
+            return 0;
+        }
+        if (argc > 1 &&
+            std::string(argv[1]) == "--config") {
+
+            if (argc < 4) {
+                std::cerr
+                    << "Usage: devguard --config "
+                    << "<file> --graph|--impact <service>\n";
+
+                return 1;
+            }
+
+            auto config =
+                ConfigLoader::load(argv[2]);
+
+            auto graph =
+                createConfiguredGraph(config);
+
+            std::string command = argv[3];
+
+            if (command == "--graph" &&
+                argc == 4) {
+
+                std::cout
+                    << "\nProject: "
+                    << config.project << "\n\n";
+
+                for (const auto& service :
+                    config.services) {
+
+                    std::cout
+                        << service.name << " -> ";
+
+                    if (service.dependsOn.empty()) {
+                        std::cout
+                            << "No dependencies";
+                    }
+
+                    for (std::size_t i = 0;
+                        i < service.dependsOn.size();
+                        i++) {
+
+                        if (i > 0) {
+                            std::cout << ", ";
+                        }
+
+                        std::cout
+                            << service.dependsOn[i];
+                    }
+
+                    std::cout << "\n";
+                }
+
+                return 0;
+            }
+
+            if (command == "--impact" &&
+                argc == 5) {
+
+                std::string target = argv[4];
+
+                bool found = false;
+
+                for (const auto& service :
+                    config.services) {
+
+                    if (service.name == target) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    throw std::runtime_error(
+                        "Unknown service: " + target
+                    );
+                }
+
+                auto affected =
+                    graph.getAffectedServices(target);
+
+                std::cout
+                    << "\nSimulated failure: "
+                    << target << "\n";
+
+                std::cout
+                    << "Potentially affected services: "
+                    << affected.size() << "\n\n";
+
+                for (const auto& service :
+                    affected) {
+
+                    std::cout
+                        << "[AT RISK] "
+                        << service << "\n";
+                }
+
+                double scope =
+                    100.0 * (affected.size() + 1)
+                    / config.services.size();
+
+                std::cout
+                    << std::fixed
+                    << std::setprecision(2)
+                    << "\nPotential impact scope: "
+                    << scope << "%\n";
+
+                return 0;
+            }
+
+            std::cerr
+                << "Invalid configuration command\n";
+
+            return 1;
+        }
         if (argc > 1 &&
             std::string(argv[1]) == "--experiment") {
 

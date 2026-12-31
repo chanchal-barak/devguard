@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(DevGuard VERSION 0.7.0 LANGUAGES CXX)
+project(DevGuard VERSION 0.8.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -17,6 +17,7 @@ add_executable(devguard
     src/process_manager.cpp
     src/fault_injector.cpp
     src/experiment_runner.cpp
+    src/config_loader.cpp
 )
 
 add_executable(devguard_test_service
@@ -30,6 +31,10 @@ add_dependencies(
 
 target_include_directories(
     devguard PRIVATE include
+)
+
+target_include_directories(
+    devguard SYSTEM PRIVATE third_party
 )
 
 target_compile_definitions(devguard PRIVATE
