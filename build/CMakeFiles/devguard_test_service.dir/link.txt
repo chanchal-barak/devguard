@@ -1,3 +1,0 @@
-"C:\Program Files\CMake\bin\cmake.exe" -E rm -f CMakeFiles\devguard_test_service.dir/objects.a
-C:\msys64\mingw64\bin\ar.exe qc CMakeFiles\devguard_test_service.dir/objects.a @CMakeFiles\devguard_test_service.dir\objects1.rsp
-C:\msys64\mingw64\bin\g++.exe -Wl,--whole-archive CMakeFiles\devguard_test_service.dir/objects.a -Wl,--no-whole-archive -o devguard_test_service.exe -Wl,--out-implib,libdevguard_test_service.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\devguard_test_service.dir\linkLibs.rsp
