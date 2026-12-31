@@ -189,6 +189,54 @@ src/dependency_graph.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/dependency_graph.cpp.s
 .PHONY : src/dependency_graph.cpp.s
 
+src/experiment_runner.obj: src/experiment_runner.cpp.obj
+.PHONY : src/experiment_runner.obj
+
+# target to build an object file
+src/experiment_runner.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/experiment_runner.cpp.obj
+.PHONY : src/experiment_runner.cpp.obj
+
+src/experiment_runner.i: src/experiment_runner.cpp.i
+.PHONY : src/experiment_runner.i
+
+# target to preprocess a source file
+src/experiment_runner.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/experiment_runner.cpp.i
+.PHONY : src/experiment_runner.cpp.i
+
+src/experiment_runner.s: src/experiment_runner.cpp.s
+.PHONY : src/experiment_runner.s
+
+# target to generate assembly for a file
+src/experiment_runner.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/experiment_runner.cpp.s
+.PHONY : src/experiment_runner.cpp.s
+
+src/fault_injector.obj: src/fault_injector.cpp.obj
+.PHONY : src/fault_injector.obj
+
+# target to build an object file
+src/fault_injector.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/fault_injector.cpp.obj
+.PHONY : src/fault_injector.cpp.obj
+
+src/fault_injector.i: src/fault_injector.cpp.i
+.PHONY : src/fault_injector.i
+
+# target to preprocess a source file
+src/fault_injector.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/fault_injector.cpp.i
+.PHONY : src/fault_injector.cpp.i
+
+src/fault_injector.s: src/fault_injector.cpp.s
+.PHONY : src/fault_injector.s
+
+# target to generate assembly for a file
+src/fault_injector.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/fault_injector.cpp.s
+.PHONY : src/fault_injector.cpp.s
+
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
 
@@ -349,6 +397,12 @@ help:
 	@echo ... src/dependency_graph.obj
 	@echo ... src/dependency_graph.i
 	@echo ... src/dependency_graph.s
+	@echo ... src/experiment_runner.obj
+	@echo ... src/experiment_runner.i
+	@echo ... src/experiment_runner.s
+	@echo ... src/fault_injector.obj
+	@echo ... src/fault_injector.i
+	@echo ... src/fault_injector.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s

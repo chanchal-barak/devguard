@@ -4,6 +4,7 @@
 #include "telemetry_engine.h"
 #include "dependency_graph.h"
 #include "process_manager.h"
+#include "experiment_runner.h"
 
 #include <unordered_set>
 #include <atomic>
@@ -520,6 +521,46 @@ void runLifecycleDemo() {
 
 int main(int argc, char* argv[]) {
     try {
+        if (argc > 1 &&
+            std::string(argv[1]) == "--experiment") {
+
+            if (argc != 3) {
+                std::cerr
+                    << "Usage: devguard --experiment "
+                    << "<crash|cpu-stress>\n";
+
+                return 1;
+            }
+
+            ExperimentRunner runner;
+            ExperimentResult result;
+
+            std::string type = argv[2];
+
+            if (type == "crash") {
+                auto graph = createDemoGraph();
+
+                result =
+                    runner.runCrashExperiment(graph);
+            }
+
+            else if (type == "cpu-stress") {
+                result =
+                    runner.runCpuStressExperiment();
+            }
+
+            else {
+                std::cerr
+                    << "Unknown experiment: "
+                    << type << "\n";
+
+                return 1;
+            }
+
+            ExperimentRunner::printReport(result);
+
+            return result.passed ? 0 : 1;
+        }
         if (argc == 2 &&
             std::string(argv[1]) == "--lifecycle-demo") {
 

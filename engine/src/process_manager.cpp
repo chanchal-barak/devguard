@@ -71,8 +71,10 @@ void ProcessManager::cleanup() noexcept {
     processId = 0;
 }
 
-void ProcessManager::startTestService() {
-    if (isRunning()) {
+void ProcessManager::startTestService(
+    bool cpuStress
+) {
+        if (isRunning()) {
         throw std::runtime_error(
             "Test service is already running"
         );
@@ -120,9 +122,16 @@ void ProcessManager::startTestService() {
 
     PROCESS_INFORMATION process{};
 
+    std::wstring commandLine =
+    L"\"" + executablePath + L"\"";
+
+    if (cpuStress) {
+        commandLine += L" --cpu-stress";
+    }
+
     BOOL created = CreateProcessW(
         executablePath.c_str(),
-        nullptr,
+        commandLine.data(),
         nullptr,
         nullptr,
         FALSE,

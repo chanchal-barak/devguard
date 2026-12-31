@@ -176,6 +176,36 @@ CMakeFiles/devguard.dir/src/process_manager.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/devguard.dir/src/process_manager.cpp.s"
 	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\coding\devguard\engine\src\process_manager.cpp -o CMakeFiles\devguard.dir\src\process_manager.cpp.s
 
+CMakeFiles/devguard.dir/src/fault_injector.cpp.obj: CMakeFiles/devguard.dir/flags.make
+CMakeFiles/devguard.dir/src/fault_injector.cpp.obj: CMakeFiles/devguard.dir/includes_CXX.rsp
+CMakeFiles/devguard.dir/src/fault_injector.cpp.obj: D:/coding/devguard/engine/src/fault_injector.cpp
+CMakeFiles/devguard.dir/src/fault_injector.cpp.obj: CMakeFiles/devguard.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\coding\devguard\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/devguard.dir/src/fault_injector.cpp.obj"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/devguard.dir/src/fault_injector.cpp.obj -MF CMakeFiles\devguard.dir\src\fault_injector.cpp.obj.d -o CMakeFiles\devguard.dir\src\fault_injector.cpp.obj -c D:\coding\devguard\engine\src\fault_injector.cpp
+
+CMakeFiles/devguard.dir/src/fault_injector.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/devguard.dir/src/fault_injector.cpp.i"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\coding\devguard\engine\src\fault_injector.cpp > CMakeFiles\devguard.dir\src\fault_injector.cpp.i
+
+CMakeFiles/devguard.dir/src/fault_injector.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/devguard.dir/src/fault_injector.cpp.s"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\coding\devguard\engine\src\fault_injector.cpp -o CMakeFiles\devguard.dir\src\fault_injector.cpp.s
+
+CMakeFiles/devguard.dir/src/experiment_runner.cpp.obj: CMakeFiles/devguard.dir/flags.make
+CMakeFiles/devguard.dir/src/experiment_runner.cpp.obj: CMakeFiles/devguard.dir/includes_CXX.rsp
+CMakeFiles/devguard.dir/src/experiment_runner.cpp.obj: D:/coding/devguard/engine/src/experiment_runner.cpp
+CMakeFiles/devguard.dir/src/experiment_runner.cpp.obj: CMakeFiles/devguard.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\coding\devguard\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/devguard.dir/src/experiment_runner.cpp.obj"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/devguard.dir/src/experiment_runner.cpp.obj -MF CMakeFiles\devguard.dir\src\experiment_runner.cpp.obj.d -o CMakeFiles\devguard.dir\src\experiment_runner.cpp.obj -c D:\coding\devguard\engine\src\experiment_runner.cpp
+
+CMakeFiles/devguard.dir/src/experiment_runner.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/devguard.dir/src/experiment_runner.cpp.i"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\coding\devguard\engine\src\experiment_runner.cpp > CMakeFiles\devguard.dir\src\experiment_runner.cpp.i
+
+CMakeFiles/devguard.dir/src/experiment_runner.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/devguard.dir/src/experiment_runner.cpp.s"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\coding\devguard\engine\src\experiment_runner.cpp -o CMakeFiles\devguard.dir\src\experiment_runner.cpp.s
+
 # Object files for target devguard
 devguard_OBJECTS = \
 "CMakeFiles/devguard.dir/src/main.cpp.obj" \
@@ -184,7 +214,9 @@ devguard_OBJECTS = \
 "CMakeFiles/devguard.dir/src/port_analyzer.cpp.obj" \
 "CMakeFiles/devguard.dir/src/telemetry_engine.cpp.obj" \
 "CMakeFiles/devguard.dir/src/dependency_graph.cpp.obj" \
-"CMakeFiles/devguard.dir/src/process_manager.cpp.obj"
+"CMakeFiles/devguard.dir/src/process_manager.cpp.obj" \
+"CMakeFiles/devguard.dir/src/fault_injector.cpp.obj" \
+"CMakeFiles/devguard.dir/src/experiment_runner.cpp.obj"
 
 # External object files for target devguard
 devguard_EXTERNAL_OBJECTS =
@@ -196,11 +228,13 @@ devguard.exe: CMakeFiles/devguard.dir/src/port_analyzer.cpp.obj
 devguard.exe: CMakeFiles/devguard.dir/src/telemetry_engine.cpp.obj
 devguard.exe: CMakeFiles/devguard.dir/src/dependency_graph.cpp.obj
 devguard.exe: CMakeFiles/devguard.dir/src/process_manager.cpp.obj
+devguard.exe: CMakeFiles/devguard.dir/src/fault_injector.cpp.obj
+devguard.exe: CMakeFiles/devguard.dir/src/experiment_runner.cpp.obj
 devguard.exe: CMakeFiles/devguard.dir/build.make
 devguard.exe: CMakeFiles/devguard.dir/linkLibs.rsp
 devguard.exe: CMakeFiles/devguard.dir/objects1.rsp
 devguard.exe: CMakeFiles/devguard.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=D:\coding\devguard\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable devguard.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=D:\coding\devguard\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable devguard.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\devguard.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

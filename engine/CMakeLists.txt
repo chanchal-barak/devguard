@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(DevGuard VERSION 0.6.0 LANGUAGES CXX)
+project(DevGuard VERSION 0.7.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -15,6 +15,8 @@ add_executable(devguard
     src/telemetry_engine.cpp
     src/dependency_graph.cpp
     src/process_manager.cpp
+    src/fault_injector.cpp
+    src/experiment_runner.cpp
 )
 
 add_executable(devguard_test_service

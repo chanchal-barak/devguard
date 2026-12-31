@@ -34,7 +34,7 @@ public:
         const ProcessManager&
     ) = delete;
 
-    void startTestService();
+    void startTestService(bool cpuStress = false);
 
     void stop();
 

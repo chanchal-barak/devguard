@@ -1,6 +1,10 @@
 file(REMOVE_RECURSE
   "CMakeFiles/devguard.dir/src/dependency_graph.cpp.obj"
   "CMakeFiles/devguard.dir/src/dependency_graph.cpp.obj.d"
+  "CMakeFiles/devguard.dir/src/experiment_runner.cpp.obj"
+  "CMakeFiles/devguard.dir/src/experiment_runner.cpp.obj.d"
+  "CMakeFiles/devguard.dir/src/fault_injector.cpp.obj"
+  "CMakeFiles/devguard.dir/src/fault_injector.cpp.obj.d"
   "CMakeFiles/devguard.dir/src/main.cpp.obj"
   "CMakeFiles/devguard.dir/src/main.cpp.obj.d"
   "CMakeFiles/devguard.dir/src/port_analyzer.cpp.obj"
