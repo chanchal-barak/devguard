@@ -7,6 +7,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/devguard.dir/src/process_monitor.cpp.obj.d"
   "CMakeFiles/devguard.dir/src/resource_monitor.cpp.obj"
   "CMakeFiles/devguard.dir/src/resource_monitor.cpp.obj.d"
+  "CMakeFiles/devguard.dir/src/telemetry_engine.cpp.obj"
+  "CMakeFiles/devguard.dir/src/telemetry_engine.cpp.obj.d"
   "devguard.exe"
   "devguard.exe.manifest"
   "devguard.pdb"

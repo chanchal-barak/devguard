@@ -224,6 +224,30 @@ src/resource_monitor.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/resource_monitor.cpp.s
 .PHONY : src/resource_monitor.cpp.s
 
+src/telemetry_engine.obj: src/telemetry_engine.cpp.obj
+.PHONY : src/telemetry_engine.obj
+
+# target to build an object file
+src/telemetry_engine.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/telemetry_engine.cpp.obj
+.PHONY : src/telemetry_engine.cpp.obj
+
+src/telemetry_engine.i: src/telemetry_engine.cpp.i
+.PHONY : src/telemetry_engine.i
+
+# target to preprocess a source file
+src/telemetry_engine.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/telemetry_engine.cpp.i
+.PHONY : src/telemetry_engine.cpp.i
+
+src/telemetry_engine.s: src/telemetry_engine.cpp.s
+.PHONY : src/telemetry_engine.s
+
+# target to generate assembly for a file
+src/telemetry_engine.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/telemetry_engine.cpp.s
+.PHONY : src/telemetry_engine.cpp.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -245,6 +269,9 @@ help:
 	@echo ... src/resource_monitor.obj
 	@echo ... src/resource_monitor.i
 	@echo ... src/resource_monitor.s
+	@echo ... src/telemetry_engine.obj
+	@echo ... src/telemetry_engine.i
+	@echo ... src/telemetry_engine.s
 .PHONY : help
 
 

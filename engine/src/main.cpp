@@ -1,12 +1,17 @@
 #include "resource_monitor.h"
 #include "process_monitor.h"
+#include "port_analyzer.h"
+#include "telemetry_engine.h"
+
+#include <atomic>
+#include <chrono>
+#include <thread>
 #include <iostream>
 #include <iomanip>
 #include <algorithm>
 #include <string>
 #include <sstream>
 #include <exception>
-#include "port_analyzer.h"
 #include <stdexcept>
 
 std::wstring formatValue(
@@ -23,6 +28,123 @@ std::wstring formatValue(
            << *value;
 
     return output.str();
+}
+
+void printTelemetry(TelemetrySnapshot snapshot) {
+    std::wcout
+        << L"\n========================================\n"
+        << L"      DEVGUARD CONCURRENT MONITOR\n"
+        << L"========================================\n";
+
+    if (snapshot.resources) {
+        auto& processes =
+            snapshot.resources->processes;
+
+        std::sort(
+            processes.begin(),
+            processes.end(),
+            [](const auto& a, const auto& b) {
+                return a.cpuUsage.value_or(-1.0) >
+                       b.cpuUsage.value_or(-1.0);
+            }
+        );
+
+        std::wcout
+            << L"\nTotal processes: "
+            << processes.size() << L"\n";
+
+        std::wcout
+            << L"Resource snapshots: "
+            << snapshot.resourceHistorySize
+            << L"\n\n";
+
+        std::wcout << std::left
+            << std::setw(10) << L"PID"
+            << std::setw(12) << L"CPU (%)"
+            << std::setw(14) << L"RAM (MiB)"
+            << L"Process Name\n";
+
+        std::wcout
+            << std::wstring(65, L'-')
+            << L"\n";
+
+        std::size_t limit =
+            std::min<std::size_t>(
+                5, processes.size()
+            );
+
+        for (std::size_t i = 0; i < limit; i++) {
+            const auto& item = processes[i];
+
+            std::wcout << std::left
+                << std::setw(10)
+                << item.process.pid
+
+                << std::setw(12)
+                << formatValue(item.cpuUsage)
+
+                << std::setw(14)
+                << formatValue(item.memoryMiB)
+
+                << item.process.name
+                << L"\n";
+        }
+
+    } else {
+        std::wcout
+            << L"\nWaiting for resource data...\n";
+    }
+
+    if (snapshot.network) {
+        const auto& connections =
+            snapshot.network->connections;
+
+        std::size_t listening = 0;
+        std::size_t established = 0;
+
+        for (const auto& item : connections) {
+            if (item.state == L"LISTENING") {
+                listening++;
+            }
+
+            if (item.state == L"ESTABLISHED") {
+                established++;
+            }
+        }
+
+        std::wcout
+            << L"\nNETWORK TELEMETRY\n"
+            << L"-----------------------------\n"
+            << L"Total TCP endpoints: "
+            << connections.size() << L"\n"
+            << L"Listening endpoints: "
+            << listening << L"\n"
+            << L"Established connections: "
+            << established << L"\n"
+            << L"Network snapshots: "
+            << snapshot.networkHistorySize
+            << L"\n";
+
+    } else {
+        std::wcout
+            << L"\nWaiting for network data...\n";
+    }
+
+    if (!snapshot.resourceError.empty()) {
+        std::cerr
+            << "Resource error: "
+            << snapshot.resourceError << "\n";
+    }
+
+    if (!snapshot.networkError.empty()) {
+        std::cerr
+            << "Network error: "
+            << snapshot.networkError << "\n";
+    }
+
+    std::wcout
+        << L"\nPress Ctrl+C to stop monitoring.\n"
+        << std::flush;
 }
 
 void printPorts(
@@ -76,8 +198,77 @@ void printConnections(
                << connections.size() << L"\n";
 }
 
+std::atomic<bool> monitorRunning{true};
+
+BOOL WINAPI consoleHandler(DWORD signal) {
+    if (signal == CTRL_C_EVENT ||
+        signal == CTRL_BREAK_EVENT) {
+
+        monitorRunning.store(false);
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+void runTelemetryMonitor() {
+    monitorRunning.store(true);
+
+    if (!SetConsoleCtrlHandler(
+            consoleHandler,
+            TRUE
+        )) {
+        throw std::runtime_error(
+            "Failed to register console handler"
+        );
+    }
+
+    try {
+        TelemetryEngine engine(1000, 60);
+
+        engine.start();
+
+        while (monitorRunning.load()) {
+            std::this_thread::sleep_for(
+                std::chrono::milliseconds(1000)
+            );
+
+            if (!monitorRunning.load()) {
+                break;
+            }
+
+            printTelemetry(engine.getSnapshot());
+        }
+
+        engine.stop();
+
+    } catch (...) {
+        SetConsoleCtrlHandler(
+            consoleHandler,
+            FALSE
+        );
+
+        throw;
+    }
+
+    SetConsoleCtrlHandler(
+        consoleHandler,
+        FALSE
+    );
+
+    std::wcout
+        << L"\nDevGuard telemetry engine stopped safely.\n";
+}
+
 int main(int argc, char* argv[]) {
     try {
+        if (argc == 2 &&
+            std::string(argv[1]) == "--monitor") {
+
+            runTelemetryMonitor();
+
+            return 0;
+        }
         if (argc > 1) {
             std::string command = argv[1];
 

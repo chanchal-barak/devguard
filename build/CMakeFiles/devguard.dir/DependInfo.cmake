@@ -12,6 +12,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "D:/coding/devguard/engine/src/port_analyzer.cpp" "CMakeFiles/devguard.dir/src/port_analyzer.cpp.obj" "gcc" "CMakeFiles/devguard.dir/src/port_analyzer.cpp.obj.d"
   "D:/coding/devguard/engine/src/process_monitor.cpp" "CMakeFiles/devguard.dir/src/process_monitor.cpp.obj" "gcc" "CMakeFiles/devguard.dir/src/process_monitor.cpp.obj.d"
   "D:/coding/devguard/engine/src/resource_monitor.cpp" "CMakeFiles/devguard.dir/src/resource_monitor.cpp.obj" "gcc" "CMakeFiles/devguard.dir/src/resource_monitor.cpp.obj.d"
+  "D:/coding/devguard/engine/src/telemetry_engine.cpp" "CMakeFiles/devguard.dir/src/telemetry_engine.cpp.obj" "gcc" "CMakeFiles/devguard.dir/src/telemetry_engine.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.
