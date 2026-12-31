@@ -128,6 +128,43 @@ devguard/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/build
 .PHONY : devguard/fast
 
+#=============================================================================
+# Target rules for targets named devguard_test_service
+
+# Build rule for target.
+devguard_test_service: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 devguard_test_service
+.PHONY : devguard_test_service
+
+# fast build rule for target.
+devguard_test_service/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard_test_service.dir\build.make CMakeFiles/devguard_test_service.dir/build
+.PHONY : devguard_test_service/fast
+
+D_/coding/devguard/tests/test_service.obj: D_/coding/devguard/tests/test_service.cpp.obj
+.PHONY : D_/coding/devguard/tests/test_service.obj
+
+# target to build an object file
+D_/coding/devguard/tests/test_service.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard_test_service.dir\build.make CMakeFiles/devguard_test_service.dir/D_/coding/devguard/tests/test_service.cpp.obj
+.PHONY : D_/coding/devguard/tests/test_service.cpp.obj
+
+D_/coding/devguard/tests/test_service.i: D_/coding/devguard/tests/test_service.cpp.i
+.PHONY : D_/coding/devguard/tests/test_service.i
+
+# target to preprocess a source file
+D_/coding/devguard/tests/test_service.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard_test_service.dir\build.make CMakeFiles/devguard_test_service.dir/D_/coding/devguard/tests/test_service.cpp.i
+.PHONY : D_/coding/devguard/tests/test_service.cpp.i
+
+D_/coding/devguard/tests/test_service.s: D_/coding/devguard/tests/test_service.cpp.s
+.PHONY : D_/coding/devguard/tests/test_service.s
+
+# target to generate assembly for a file
+D_/coding/devguard/tests/test_service.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard_test_service.dir\build.make CMakeFiles/devguard_test_service.dir/D_/coding/devguard/tests/test_service.cpp.s
+.PHONY : D_/coding/devguard/tests/test_service.cpp.s
+
 src/dependency_graph.obj: src/dependency_graph.cpp.obj
 .PHONY : src/dependency_graph.obj
 
@@ -199,6 +236,30 @@ src/port_analyzer.s: src/port_analyzer.cpp.s
 src/port_analyzer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/port_analyzer.cpp.s
 .PHONY : src/port_analyzer.cpp.s
+
+src/process_manager.obj: src/process_manager.cpp.obj
+.PHONY : src/process_manager.obj
+
+# target to build an object file
+src/process_manager.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/process_manager.cpp.obj
+.PHONY : src/process_manager.cpp.obj
+
+src/process_manager.i: src/process_manager.cpp.i
+.PHONY : src/process_manager.i
+
+# target to preprocess a source file
+src/process_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/process_manager.cpp.i
+.PHONY : src/process_manager.cpp.i
+
+src/process_manager.s: src/process_manager.cpp.s
+.PHONY : src/process_manager.s
+
+# target to generate assembly for a file
+src/process_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/src/process_manager.cpp.s
+.PHONY : src/process_manager.cpp.s
 
 src/process_monitor.obj: src/process_monitor.cpp.obj
 .PHONY : src/process_monitor.obj
@@ -281,6 +342,10 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... devguard
+	@echo ... devguard_test_service
+	@echo ... D_/coding/devguard/tests/test_service.obj
+	@echo ... D_/coding/devguard/tests/test_service.i
+	@echo ... D_/coding/devguard/tests/test_service.s
 	@echo ... src/dependency_graph.obj
 	@echo ... src/dependency_graph.i
 	@echo ... src/dependency_graph.s
@@ -290,6 +355,9 @@ help:
 	@echo ... src/port_analyzer.obj
 	@echo ... src/port_analyzer.i
 	@echo ... src/port_analyzer.s
+	@echo ... src/process_manager.obj
+	@echo ... src/process_manager.i
+	@echo ... src/process_manager.s
 	@echo ... src/process_monitor.obj
 	@echo ... src/process_monitor.i
 	@echo ... src/process_monitor.s

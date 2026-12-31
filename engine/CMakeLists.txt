@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(DevGuard VERSION 0.5.0 LANGUAGES CXX)
+project(DevGuard VERSION 0.6.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -14,12 +14,30 @@ add_executable(devguard
     src/port_analyzer.cpp
     src/telemetry_engine.cpp
     src/dependency_graph.cpp
+    src/process_manager.cpp
 )
 
-target_include_directories(devguard PRIVATE include)
+add_executable(devguard_test_service
+    ../tests/test_service.cpp
+)
+
+add_dependencies(
+    devguard
+    devguard_test_service
+)
+
+target_include_directories(
+    devguard PRIVATE include
+)
 
 target_compile_definitions(devguard PRIVATE
     _WIN32_WINNT=0x0A00
+    WIN32_LEAN_AND_MEAN
+    NOMINMAX
+)
+
+target_compile_definitions(
+    devguard_test_service PRIVATE
     WIN32_LEAN_AND_MEAN
     NOMINMAX
 )
@@ -31,9 +49,19 @@ target_link_libraries(devguard PRIVATE
     Threads::Threads
 )
 
+target_link_libraries(
+    devguard_test_service PRIVATE
+    Threads::Threads
+)
+
 if(MINGW)
-    target_compile_options(devguard PRIVATE
-        -Wall
-        -Wextra
+    target_compile_options(
+        devguard PRIVATE
+        -Wall -Wextra
+    )
+
+    target_compile_options(
+        devguard_test_service PRIVATE
+        -Wall -Wextra
     )
 endif()

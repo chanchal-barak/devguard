@@ -3,6 +3,7 @@
 #include "port_analyzer.h"
 #include "telemetry_engine.h"
 #include "dependency_graph.h"
+#include "process_manager.h"
 
 #include <unordered_set>
 #include <atomic>
@@ -401,8 +402,131 @@ void printServiceStatus(
     }
 }
 
+void runLifecycleDemo() {
+    using Clock = std::chrono::steady_clock;
+
+    ProcessManager manager;
+
+    std::cout
+        << "\n========================================\n"
+        << "      DEVGUARD PROCESS LIFECYCLE\n"
+        << "========================================\n"
+        << std::flush;
+
+    auto startTime = Clock::now();
+
+    manager.startTestService();
+
+    auto launchTime =
+        std::chrono::duration_cast<
+            std::chrono::milliseconds
+        >(
+            Clock::now() - startTime
+        ).count();
+
+    DWORD originalPid = manager.getPid();
+
+    std::cout
+        << "\n[DEVGUARD] Process launched\n"
+        << "[DEVGUARD] PID: "
+        << originalPid << "\n"
+        << "[DEVGUARD] Launch time: "
+        << launchTime << " ms\n"
+        << std::flush;
+
+    std::this_thread::sleep_for(
+        std::chrono::seconds(3)
+    );
+
+    if (!manager.isRunning()) {
+        throw std::runtime_error(
+            "Test service exited unexpectedly"
+        );
+    }
+
+    std::cout
+        << "\n[DEVGUARD] State: RUNNING\n"
+        << "[DEVGUARD] Stopping owned test service\n"
+        << std::flush;
+
+    auto stopTime = Clock::now();
+
+    manager.stop();
+
+    auto terminationTime =
+        std::chrono::duration_cast<
+            std::chrono::milliseconds
+        >(
+            Clock::now() - stopTime
+        ).count();
+
+    std::cout
+        << "[DEVGUARD] State: EXITED\n"
+        << "[DEVGUARD] Termination time: "
+        << terminationTime << " ms\n";
+
+    auto exitCode = manager.getExitCode();
+
+    if (exitCode) {
+        std::cout
+            << "[DEVGUARD] Exit code: "
+            << *exitCode << "\n";
+    }
+
+    std::cout
+        << "\n[DEVGUARD] Restarting test service\n"
+        << std::flush;
+
+    auto restartTime = Clock::now();
+
+    manager.restart();
+
+    auto restartDuration =
+        std::chrono::duration_cast<
+            std::chrono::milliseconds
+        >(
+            Clock::now() - restartTime
+        ).count();
+
+    std::cout
+        << "[DEVGUARD] Previous PID: "
+        << originalPid << "\n"
+        << "[DEVGUARD] Current PID: "
+        << manager.getPid() << "\n"
+        << "[DEVGUARD] Restart time: "
+        << restartDuration << " ms\n"
+        << std::flush;
+
+    std::this_thread::sleep_for(
+        std::chrono::seconds(3)
+    );
+
+    if (!manager.isRunning()) {
+        throw std::runtime_error(
+            "Restarted test service is not running"
+        );
+    }
+
+    std::cout
+        << "[DEVGUARD] Restart verified\n"
+        << "[DEVGUARD] Cleaning up test service\n"
+        << std::flush;
+
+    manager.stop();
+
+    std::cout
+        << "[DEVGUARD] Lifecycle demo completed\n";
+}
+
 int main(int argc, char* argv[]) {
     try {
+        if (argc == 2 &&
+            std::string(argv[1]) == "--lifecycle-demo") {
+
+            runLifecycleDemo();
+
+            return 0;
+        }
         if (argc > 1) {
             std::string command = argv[1];
 

@@ -63,10 +63,12 @@ CMAKE_BINARY_DIR = D:\coding\devguard\build
 
 # The main recursive "all" target.
 all: CMakeFiles/devguard.dir/all
+all: CMakeFiles/devguard_test_service.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/devguard.dir/codegen
+codegen: CMakeFiles/devguard_test_service.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -75,21 +77,22 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/devguard.dir/clean
+clean: CMakeFiles/devguard_test_service.dir/clean
 .PHONY : clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/devguard.dir
 
 # All Build rule for target.
-CMakeFiles/devguard.dir/all:
+CMakeFiles/devguard.dir/all: CMakeFiles/devguard_test_service.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\coding\devguard\build\CMakeFiles --progress-num=1,2,3,4,5,6,7 "Built target devguard"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\coding\devguard\build\CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Built target devguard"
 .PHONY : CMakeFiles/devguard.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/devguard.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start D:\coding\devguard\build\CMakeFiles 7
+	$(CMAKE_COMMAND) -E cmake_progress_start D:\coding\devguard\build\CMakeFiles 10
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/devguard.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start D:\coding\devguard\build\CMakeFiles 0
 .PHONY : CMakeFiles/devguard.dir/rule
@@ -99,15 +102,47 @@ devguard: CMakeFiles/devguard.dir/rule
 .PHONY : devguard
 
 # codegen rule for target.
-CMakeFiles/devguard.dir/codegen:
+CMakeFiles/devguard.dir/codegen: CMakeFiles/devguard_test_service.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\coding\devguard\build\CMakeFiles --progress-num=1,2,3,4,5,6,7 "Finished codegen for target devguard"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\coding\devguard\build\CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Finished codegen for target devguard"
 .PHONY : CMakeFiles/devguard.dir/codegen
 
 # clean rule for target.
 CMakeFiles/devguard.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard.dir\build.make CMakeFiles/devguard.dir/clean
 .PHONY : CMakeFiles/devguard.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/devguard_test_service.dir
+
+# All Build rule for target.
+CMakeFiles/devguard_test_service.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard_test_service.dir\build.make CMakeFiles/devguard_test_service.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard_test_service.dir\build.make CMakeFiles/devguard_test_service.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\coding\devguard\build\CMakeFiles --progress-num=9,10 "Built target devguard_test_service"
+.PHONY : CMakeFiles/devguard_test_service.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/devguard_test_service.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start D:\coding\devguard\build\CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/devguard_test_service.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start D:\coding\devguard\build\CMakeFiles 0
+.PHONY : CMakeFiles/devguard_test_service.dir/rule
+
+# Convenience name for target.
+devguard_test_service: CMakeFiles/devguard_test_service.dir/rule
+.PHONY : devguard_test_service
+
+# codegen rule for target.
+CMakeFiles/devguard_test_service.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard_test_service.dir\build.make CMakeFiles/devguard_test_service.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\coding\devguard\build\CMakeFiles --progress-num=9,10 "Finished codegen for target devguard_test_service"
+.PHONY : CMakeFiles/devguard_test_service.dir/codegen
+
+# clean rule for target.
+CMakeFiles/devguard_test_service.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\devguard_test_service.dir\build.make CMakeFiles/devguard_test_service.dir/clean
+.PHONY : CMakeFiles/devguard_test_service.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.
