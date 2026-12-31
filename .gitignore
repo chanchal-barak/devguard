@@ -1,0 +1,16 @@
+@'
+build/
+*.exe
+*.obj
+*.o
+*.obj.d
+*.dll
+*.log
+CMakeCache.txt
+CMakeFiles/
+node_modules/
+dist/
+*.vsix
+devguard-fail.json
+devguard-invalid.json
+'@ | Set-Content -Path .gitignore -Encoding ASCII
