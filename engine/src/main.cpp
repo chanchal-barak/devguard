@@ -7,6 +7,7 @@
 #include "experiment_runner.h"
 #include "config_loader.h"
 #include <nlohmann/json.hpp>
+#include "health_checker.h"
 
 #include <optional>
 #include <vector>
@@ -557,8 +558,189 @@ DependencyGraph createConfiguredGraph(
     return graph;
 }
 
+int runHealthChecks(
+    const DevGuardConfig& config,
+    const std::string& target = ""
+) {
+    HealthChecker checker;
+
+    int healthy = 0;
+    int unhealthy = 0;
+    int unavailable = 0;
+    int skipped = 0;
+
+    bool found = false;
+
+    std::cout
+        << "\n========================================\n"
+        << "       DEVGUARD HEALTH MONITOR\n"
+        << "========================================\n\n";
+
+    std::cout
+        << "Project: "
+        << config.project
+        << "\n\n";
+
+    for (const auto& service : config.services) {
+        if (!target.empty() &&
+            service.name != target) {
+
+            continue;
+        }
+
+        found = true;
+
+        if (!service.healthCheck) {
+            std::cout
+                << "[SKIPPED] "
+                << service.name
+                << " | No health check configured\n";
+
+            skipped++;
+
+            continue;
+        }
+
+        auto result = checker.check(
+            *service.healthCheck
+        );
+
+        std::cout
+            << "["
+            << HealthChecker::statusName(
+                result.status
+            )
+            << "] "
+            << service.name
+            << " | Port "
+            << service.healthCheck->port
+            << " | "
+            << result.latencyMs
+            << " ms";
+
+        if (result.httpStatus) {
+            std::cout
+                << " | HTTP "
+                << *result.httpStatus;
+        }
+
+        std::cout
+            << " | "
+            << result.message
+            << "\n";
+
+        if (result.status == HealthStatus::Healthy) {
+            healthy++;
+        }
+        else if (
+            result.status == HealthStatus::Unhealthy
+        ) {
+            unhealthy++;
+        }
+        else {
+            unavailable++;
+        }
+    }
+
+    if (!found) {
+        std::cerr
+            << "Unknown service: "
+            << target
+            << "\n";
+
+        return 1;
+    }
+
+    std::cout
+        << "\nHEALTH SUMMARY\n"
+        << "Healthy: " << healthy << "\n"
+        << "Unhealthy: " << unhealthy << "\n"
+        << "Unavailable: " << unavailable << "\n"
+        << "Skipped: " << skipped << "\n";
+
+    return unhealthy == 0 &&
+           unavailable == 0 &&
+           healthy > 0 ? 0 : 1;
+}
+
 int main(int argc, char* argv[]) {
     try {
+        if (argc > 1 &&
+            std::string(argv[1]) == "--health") {
+
+            if (argc != 3 && argc != 4) {
+                std::cerr
+                    << "Usage: devguard --health "
+                    << "<config> [service]\n";
+
+                return 1;
+            }
+
+            auto config = ConfigLoader::load(argv[2]);
+
+            std::string target =
+                argc == 4 ? argv[3] : "";
+
+            return runHealthChecks(
+                config,
+                target
+            );
+        }
+
+        if (argc > 1 &&
+            std::string(argv[1]) == "--wait-health") {
+
+            if (argc != 4) {
+                std::cerr
+                    << "Usage: devguard --wait-health "
+                    << "<config> <service>\n";
+
+                return 1;
+            }
+
+            auto config = ConfigLoader::load(argv[2]);
+
+            for (const auto& service : config.services) {
+                if (service.name != argv[3]) {
+                    continue;
+                }
+
+                if (!service.healthCheck) {
+                    throw std::runtime_error(
+                        "No health check configured"
+                    );
+                }
+
+                HealthChecker checker;
+
+                auto result = checker.waitUntilHealthy(
+                    *service.healthCheck,
+                    5000
+                );
+
+                std::cout
+                    << "Service: " << service.name << "\n"
+                    << "Status: "
+                    << HealthChecker::statusName(
+                        result.status
+                    )
+                    << "\n"
+                    << "Readiness latency: "
+                    << result.latencyMs
+                    << " ms\n"
+                    << "Message: "
+                    << result.message
+                    << "\n";
+
+                return result.status ==
+                    HealthStatus::Healthy ? 0 : 1;
+            }
+
+            throw std::runtime_error(
+                "Unknown service"
+            );
+        }
+
         if (argc > 1 &&
             std::string(argv[1]) == "--run") {
 
@@ -619,7 +801,61 @@ int main(int argc, char* argv[]) {
 
             ExperimentRunner::printReport(result);
 
-            return result.passed ? 0 : 1;
+            if (!result.passed) {
+                return 1;
+            }
+
+            for (const auto& service : config.services) {
+                if (service.name != scenario.target ||
+                    !service.healthCheck) {
+
+                    continue;
+                }
+
+                HealthChecker checker;
+
+                auto health = checker.waitUntilHealthy(
+                    *service.healthCheck,
+                    scenario.maxRecoveryTimeMs
+                );
+
+                std::cout
+                    << "\nPOST-EXPERIMENT HEALTH ASSERTION\n"
+                    << "Logical target: "
+                    << service.name
+                    << "\n"
+                    << "Status: "
+                    << HealthChecker::statusName(
+                        health.status
+                    )
+                    << "\n"
+                    << "Readiness wait: "
+                    << health.latencyMs
+                    << " ms\n"
+                    << "Assertion: "
+                    << (
+                        health.status == HealthStatus::Healthy
+                            ? "PASS"
+                            : "FAIL"
+                    )
+                    << "\n";
+
+                bool passed =
+                    health.status == HealthStatus::Healthy;
+
+                std::cout
+                    << "Overall scenario result: "
+                    << (passed ? "PASS" : "FAIL")
+                    << "\n";
+
+                return passed ? 0 : 1;
+            }
+
+            std::cout
+                << "Post-experiment health assertion: SKIPPED\n"
+                << "Overall scenario result: PASS\n";
+
+            return 0;
         }
         if (argc > 1 &&
             std::string(argv[1]) ==

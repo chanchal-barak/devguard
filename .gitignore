@@ -1,4 +1,3 @@
-@'
 build/
 *.exe
 *.obj
@@ -13,4 +12,3 @@ dist/
 *.vsix
 devguard-fail.json
 devguard-invalid.json
-'@ | Set-Content -Path .gitignore -Encoding ASCII

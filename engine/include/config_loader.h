@@ -1,5 +1,7 @@
 #pragma once
 
+#include "health_checker.h"
+
 #include <string>
 #include <vector>
 #include <optional>
@@ -8,6 +10,7 @@ struct ServiceConfig {
     std::string name;
     std::optional<int> port;
     std::vector<std::string> dependsOn;
+    std::optional<HealthCheckConfig> healthCheck;
 };
 
 struct ScenarioConfig {

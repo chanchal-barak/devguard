@@ -252,7 +252,86 @@ DevGuardConfig ConfigLoader::load(
                 service.dependsOn.push_back(name);
             }
         }
+        if (item.contains("healthCheck")) {
+            const auto& health = item.at("healthCheck");
 
+            require(
+                health.is_object(),
+                "healthCheck must be an object"
+            );
+
+            require(
+                service.port.has_value(),
+                "Health check requires a configured port: "
+                    + service.name
+            );
+
+            HealthCheckConfig check;
+
+            check.port = static_cast<std::uint16_t>(
+                *service.port
+            );
+
+            auto type = readString(health, "type");
+
+            require(
+                type == "tcp" || type == "http",
+                "Unsupported health check type: " + type
+            );
+
+            check.type = type == "tcp"
+                ? HealthType::TCP
+                : HealthType::HTTP;
+
+            if (health.contains("timeoutMs")) {
+                check.timeoutMs = readInteger(
+                    health,
+                    "timeoutMs",
+                    50,
+                    10000
+                );
+            }
+
+            if (health.contains("intervalMs")) {
+                check.intervalMs = readInteger(
+                    health,
+                    "intervalMs",
+                    50,
+                    5000
+                );
+            }
+
+            if (check.type == HealthType::HTTP) {
+                if (health.contains("path")) {
+                    check.path = readString(
+                        health,
+                        "path"
+                    );
+                }
+
+                require(
+                    !check.path.empty() &&
+                    check.path.front() == '/' &&
+                    check.path.find_first_not_of(
+                        "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                        "abcdefghijklmnopqrstuvwxyz"
+                        "0123456789/-._~"
+                    ) == std::string::npos,
+                    "Invalid HTTP health path"
+                );
+
+                if (health.contains("expectedStatus")) {
+                    check.expectedStatus = readInteger(
+                        health,
+                        "expectedStatus",
+                        100,
+                        599
+                    );
+                }
+            }
+
+            service.healthCheck = check;
+        }
         config.services.push_back(service);
     }
 

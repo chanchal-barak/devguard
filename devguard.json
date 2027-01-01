@@ -5,22 +5,43 @@
         {
             "name": "frontend",
             "port": 5173,
-            "dependsOn": ["backend"]
+            "dependsOn": ["backend"],
+            "healthCheck": {
+                "type": "http",
+                "path": "/",
+                "expectedStatus": 200,
+                "timeoutMs": 1000
+            }
         },
         {
             "name": "backend",
             "port": 8000,
-            "dependsOn": ["mongodb", "redis"]
+            "dependsOn": ["mongodb", "redis"],
+            "healthCheck": {
+                "type": "http",
+                "path": "/health",
+                "expectedStatus": 200,
+                "timeoutMs": 1000,
+                "intervalMs": 250
+            }
         },
         {
             "name": "mongodb",
             "port": 27017,
-            "dependsOn": []
+            "dependsOn": [],
+            "healthCheck": {
+                "type": "tcp",
+                "timeoutMs": 1000
+            }
         },
         {
             "name": "redis",
             "port": 6379,
-            "dependsOn": []
+            "dependsOn": [],
+            "healthCheck": {
+                "type": "tcp",
+                "timeoutMs": 1000
+            }
         },
         {
             "name": "worker",
@@ -31,7 +52,7 @@
         {
             "name": "crash-test",
             "type": "crash",
-            "target": "redis",
+            "target": "backend",
             "maxRecoveryTimeMs": 5000
         },
         {
