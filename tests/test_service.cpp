@@ -31,7 +31,7 @@ void runCpuStress() {
 }
 
 int main(int argc, char* argv[]) {
-    std::cout << "[TEST SERVICE] Started\n"
+    std::cerr << "[TEST SERVICE] Started\n"
               << "[TEST SERVICE] PID: "
               << GetCurrentProcessId()
               << "\n" << std::flush;
@@ -39,13 +39,13 @@ int main(int argc, char* argv[]) {
     if (argc == 2 &&
         std::string(argv[1]) == "--cpu-stress") {
 
-        std::cout
+        std::cerr
             << "[TEST SERVICE] CPU stress started\n"
             << std::flush;
 
         runCpuStress();
 
-        std::cout
+        std::cerr
             << "[TEST SERVICE] CPU stress completed\n"
             << std::flush;
 
@@ -53,7 +53,7 @@ int main(int argc, char* argv[]) {
     }
 
     for (int i = 1; i <= 30; i++) {
-        std::cout
+        std::cerr
             << "[TEST SERVICE] Heartbeat "
             << i << "\n"
             << std::flush;
@@ -63,7 +63,7 @@ int main(int argc, char* argv[]) {
         );
     }
 
-    std::cout << "[TEST SERVICE] Normal exit\n";
+    std::cerr << "[TEST SERVICE] Normal exit\n";
 
     return 0;
 }

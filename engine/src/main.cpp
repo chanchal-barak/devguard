@@ -8,6 +8,7 @@
 #include "config_loader.h"
 #include <nlohmann/json.hpp>
 #include "health_checker.h"
+#include "machine_cli.h"
 
 #include <optional>
 #include <vector>
@@ -663,8 +664,91 @@ int runHealthChecks(
            healthy > 0 ? 0 : 1;
 }
 
+void printHelp() {
+    std::cout << R"(
+========================================
+         DEVGUARD CLI v0.10.0
+========================================
+
+SYSTEM MONITORING
+
+  --all
+  --memory
+  --live
+  --monitor
+  --ports
+  --connections
+  --port <number>
+
+DEPENDENCY ANALYSIS
+
+  --graph
+  --impact <service>
+  --dependencies <service>
+  --startup-order
+  --check-cycles
+  --service-status
+
+CONFIGURATION
+
+  --validate-config <file>
+  --config <file> --graph
+  --config <file> --impact <service>
+
+RELIABILITY
+
+  --lifecycle-demo
+  --experiment <crash|cpu-stress>
+  --run <config> <scenario>
+
+HEALTH MONITORING
+
+  --health <config> [service]
+  --wait-health <config> <service>
+
+JSON COMMANDS
+
+  --health <config> [service] --json
+  --run <config> <scenario> --json
+  --graph [config] --json
+  --ports --json
+  --connections --json
+  --telemetry --json
+  --version --json
+
+REPORT EXPORT
+
+  --run <config> <scenario> --output <file.json>
+
+GENERAL
+
+  --help
+  --version
+
+========================================
+)";
+}
+
 int main(int argc, char* argv[]) {
+    if (MachineCli::requested(argc, argv)) {
+        return MachineCli::run(argc, argv);
+    }
     try {
+        if (argc == 2 &&
+            std::string(argv[1]) == "--help") {
+
+            printHelp();
+
+            return 0;
+        }
+
+        if (argc == 2 &&
+            std::string(argv[1]) == "--version") {
+
+            std::cout << "DevGuard v0.10.0\n";
+
+            return 0;
+        }
         if (argc > 1 &&
             std::string(argv[1]) == "--health") {
 

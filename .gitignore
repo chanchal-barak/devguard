@@ -12,3 +12,4 @@ dist/
 *.vsix
 devguard-fail.json
 devguard-invalid.json
+reports/
